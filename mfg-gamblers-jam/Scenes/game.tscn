@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bjq6ygnxagphw"]
+
+[ext_resource type="Script" uid="uid://cn85w1t7e570l" path="res://Scripts/player.gd" id="1_wowpa"]
+[ext_resource type="Texture2D" uid="uid://cebepy0w02k56" path="res://Art/wall_main.png" id="2_i6g32"]
+[ext_resource type="Texture2D" uid="uid://bqsjdwfqnyrl3" path="res://Art/wall_door.png" id="3_1l0tm"]
+[ext_resource type="Texture2D" uid="uid://c43s5hoi8aa1t" path="res://Art/CrankBase.png" id="3_v158k"]
+[ext_resource type="PackedScene" uid="uid://iv2d17mwingd" path="res://Scenes/crank.tscn" id="4_h4fw4"]
+[ext_resource type="Texture2D" uid="uid://dlujpubmnuc2j" path="res://Art/wall_blank.png" id="4_v158k"]
+[ext_resource type="Texture2D" uid="uid://g1qdivjnex0k" path="res://Art/wall_window.png" id="5_h4fw4"]
+[ext_resource type="PackedScene" uid="uid://d25jyravtq3nq" path="res://Scenes/shadowman.tscn" id="6_i6g32"]
+
+[node name="Game" type="Node2D" unique_id=88110707]
+
+[node name="Player" type="Camera2D" parent="." unique_id=1109936439]
+unique_name_in_owner = true
+zoom = Vector2(7, 7)
+script = ExtResource("1_wowpa")
+
+[node name="WallMain" type="Sprite2D" parent="." unique_id=629812250]
+texture = ExtResource("2_i6g32")
+
+[node name="CrankBase" type="Sprite2D" parent="WallMain" unique_id=76828651]
+position = Vector2(-58.5, -7.5)
+texture = ExtResource("3_v158k")
+
+[node name="crank" parent="WallMain" unique_id=1842944868 instance=ExtResource("4_h4fw4")]
+position = Vector2(-58, -9)
+
+[node name="WallBlank" type="Sprite2D" parent="." unique_id=807199549]
+position = Vector2(0, 100)
+texture = ExtResource("4_v158k")
+
+[node name="WallWindow" type="Sprite2D" parent="." unique_id=1360460638]
+position = Vector2(165, 100)
+texture = ExtResource("5_h4fw4")
+
+[node name="WallDoor" type="Sprite2D" parent="." unique_id=1513431560]
+position = Vector2(165, 0)
+texture = ExtResource("3_1l0tm")
+
+[node name="shadowman" parent="." unique_id=229056022 instance=ExtResource("6_i6g32")]
+position = Vector2(-4, 119)

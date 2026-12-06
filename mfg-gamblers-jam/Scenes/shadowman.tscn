@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://d25jyravtq3nq"]
+
+[ext_resource type="Texture2D" uid="uid://oksj114dw8q1" path="res://Art/shadowman_f1 (1).png" id="1_swf0s"]
+[ext_resource type="Texture2D" uid="uid://dbejxgavahgot" path="res://Art/shadowman_f2 (1).png" id="2_nxtxw"]
+[ext_resource type="Texture2D" uid="uid://cmxy2v1x6ylww" path="res://Art/shadowman_f3 (1).png" id="3_vg1ys"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iikth"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_swf0s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_nxtxw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_vg1ys")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[node name="shadowman" type="Area2D" unique_id=229056022]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=418509599]
+position = Vector2(2, 1)
+sprite_frames = SubResource("SpriteFrames_iikth")
+animation = &"new_animation"
+autoplay = "new_animation"
+frame_progress = 0.36251077
