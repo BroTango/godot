@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://iv2d17mwingd"]
 
 [ext_resource type="Texture2D" uid="uid://ujpduugw7laj" path="res://Art/CrankHandle.png" id="1_vfiox"]
+[ext_resource type="Script" uid="uid://c6lhnh1j7yvmt" path="res://Scripts/crank.gd" id="1_wditd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_iikth"]
 radius = 8.0
 
 [node name="crank" type="Area2D" unique_id=1842944868]
+script = ExtResource("1_wditd")
 
 [node name="CrankHandle" type="Sprite2D" parent="." unique_id=756722876]
 z_index = 1
@@ -14,7 +16,8 @@ texture = ExtResource("1_vfiox")
 centered = false
 offset = Vector2(-16.5, -14.5)
 
-[node name="Area2D" type="Area2D" parent="." unique_id=553779620]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1479681372]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1479681372]
 shape = SubResource("CircleShape2D_iikth")
+
+[connection signal="mouse_shape_entered" from="." to="." method="_on_mouse_shape_entered"]
+[connection signal="mouse_shape_exited" from="." to="." method="_on_mouse_shape_exited"]
