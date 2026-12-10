@@ -9,6 +9,9 @@
 [ext_resource type="Texture2D" uid="uid://g1qdivjnex0k" path="res://Art/wall_window.png" id="5_h4fw4"]
 [ext_resource type="Script" uid="uid://bfmtor1ydhhfe" path="res://Scripts/c_label.gd" id="5_ldgsr"]
 [ext_resource type="PackedScene" uid="uid://d25jyravtq3nq" path="res://Scenes/shadowman.tscn" id="6_i6g32"]
+[ext_resource type="Texture2D" uid="uid://sx3s5cpfonus" path="res://Art/windbase.png" id="10_o5yvi"]
+[ext_resource type="PackedScene" uid="uid://bu60xlj4lja53" path="res://Scenes/window.tscn" id="11_rku1e"]
+[ext_resource type="Texture2D" uid="uid://8b5sbyd0qiyh" path="res://Art/pixil-frame-0 (4).png" id="12_rku1e"]
 
 [node name="Game" type="Node2D" unique_id=88110707]
 
@@ -54,3 +57,17 @@ texture = ExtResource("3_1l0tm")
 
 [node name="shadowman" parent="." unique_id=229056022 instance=ExtResource("6_i6g32")]
 position = Vector2(-4, 119)
+
+[node name="Windbase" type="Sprite2D" parent="." unique_id=862739097]
+z_index = 1
+position = Vector2(162, 83)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("10_o5yvi")
+
+[node name="Window" parent="Windbase" unique_id=353180786 instance=ExtResource("11_rku1e")]
+position = Vector2(-8.583069e-06, -2.8571339)
+
+[node name="PixilFrame0(4)" type="Sprite2D" parent="Windbase" unique_id=824825283]
+position = Vector2(5.722046e-06, 65.71429)
+scale = Vector2(3, 3)
+texture = ExtResource("12_rku1e")
