@@ -65,9 +65,11 @@ scale = Vector2(0.35, 0.35)
 texture = ExtResource("10_o5yvi")
 
 [node name="Window" parent="Windbase" unique_id=353180786 instance=ExtResource("11_rku1e")]
+z_index = 1
 position = Vector2(-8.583069e-06, -2.8571339)
 
-[node name="PixilFrame0(4)" type="Sprite2D" parent="Windbase" unique_id=824825283]
-position = Vector2(5.722046e-06, 65.71429)
-scale = Vector2(3, 3)
+[node name="stalker" type="Sprite2D" parent="Windbase" unique_id=824825283]
+unique_name_in_owner = true
+position = Vector2(5.7142916, 34.285706)
+scale = Vector2(15, 15)
 texture = ExtResource("12_rku1e")
