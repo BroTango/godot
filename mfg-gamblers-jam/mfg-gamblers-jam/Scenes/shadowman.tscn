@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://d25jyravtq3nq"]
+
+[ext_resource type="Script" uid="uid://dfs1snur4u1lg" path="res://Scripts/shadowman.gd" id="1_nxtxw"]
+[ext_resource type="Texture2D" uid="uid://oksj114dw8q1" path="res://Art/shadowman_f1 (1).png" id="1_swf0s"]
+[ext_resource type="Texture2D" uid="uid://dbejxgavahgot" path="res://Art/shadowman_f2 (1).png" id="2_nxtxw"]
+[ext_resource type="Texture2D" uid="uid://cmxy2v1x6ylww" path="res://Art/shadowman_f3 (1).png" id="3_vg1ys"]
+[ext_resource type="AudioStream" uid="uid://dnmi6xp02kb3" path="res://Art/221800__draperz__ominous-breathe.wav" id="5_vg1ys"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iikth"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_swf0s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_nxtxw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_vg1ys")
+}],
+"loop": 1,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iikth"]
+
+[node name="shadowman" type="Area2D" unique_id=229056022]
+z_index = 99
+script = ExtResource("1_nxtxw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=418509599]
+position = Vector2(2, 1)
+sprite_frames = SubResource("SpriteFrames_iikth")
+animation = &"new_animation"
+autoplay = "new_animation"
+frame_progress = 0.36251077
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1806684691]
+position = Vector2(-1, 0)
+scale = Vector2(1.4400009, 3.1389892)
+shape = SubResource("RectangleShape2D_iikth")
+
+[node name="Timer" type="Timer" parent="." unique_id=422932797]
+wait_time = 3.0
+
+[node name="death" type="Timer" parent="." unique_id=598847617]
+one_shot = true
+
+[node name="woosh" type="AudioStreamPlayer2D" parent="." unique_id=959639053]
+stream = ExtResource("5_vg1ys")
+
+[node name="start" type="Timer" parent="." unique_id=1778261932]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="pause" type="Timer" parent="." unique_id=955872467]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="death" to="." method="_on_death_timeout"]
+[connection signal="timeout" from="start" to="." method="_on_start_timeout"]
+[connection signal="timeout" from="pause" to="." method="_on_pause_timeout"]

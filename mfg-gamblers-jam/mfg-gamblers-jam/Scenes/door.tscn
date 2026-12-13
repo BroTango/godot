@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://dburm8yginsfn"]
+
+[ext_resource type="Script" uid="uid://ba788lgdv6abu" path="res://Scripts/door.gd" id="1_fahql"]
+[ext_resource type="Texture2D" uid="uid://iwp00youfbhi" path="res://Art/pixil-frame-0 (8).png" id="1_p0e35"]
+[ext_resource type="Texture2D" uid="uid://c4phsnpkleq5y" path="res://Art/pixil-frame-0 (9).png" id="2_fahql"]
+[ext_resource type="AudioStream" uid="uid://qoorgcdy21ol" path="res://Art/436539__skyernaklea__creaking-door-05.wav" id="4_ab4ky"]
+[ext_resource type="AudioStream" uid="uid://da8b4qlgs61e6" path="res://Art/724123__saha213131__door-slam.wav" id="5_a43ba"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_iikth"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_p0e35")
+}],
+"loop": 1,
+"name": &"Closed",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_fahql")
+}],
+"loop": 1,
+"name": &"Open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iikth"]
+
+[node name="Door" type="Area2D" unique_id=1844876999]
+script = ExtResource("1_fahql")
+
+[node name="doorS" type="AnimatedSprite2D" parent="." unique_id=364835671]
+sprite_frames = SubResource("SpriteFrames_iikth")
+animation = &"Open"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=90306777]
+scale = Vector2(2.5599973, 4.5999985)
+shape = SubResource("RectangleShape2D_iikth")
+
+[node name="Timer" type="Timer" parent="." unique_id=200364109]
+wait_time = 2.0
+
+[node name="death" type="Timer" parent="." unique_id=1967748172]
+one_shot = true
+
+[node name="creak" type="AudioStreamPlayer2D" parent="." unique_id=2027647831]
+stream = ExtResource("4_ab4ky")
+
+[node name="slam" type="AudioStreamPlayer2D" parent="." unique_id=226533824]
+stream = ExtResource("5_a43ba")
+
+[node name="start" type="Timer" parent="." unique_id=1739225470]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[node name="pause" type="Timer" parent="." unique_id=1354766413]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="death" to="." method="_on_death_timeout"]
+[connection signal="timeout" from="start" to="." method="_on_start_timeout"]
+[connection signal="timeout" from="pause" to="." method="_on_pause_timeout"]

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://d1brkay3f2cn5"]
+
+[ext_resource type="Script" uid="uid://ba5t7v7ik48r5" path="res://Scripts/main.gd" id="1_jjgbg"]
+
+[node name="Main" type="Control" unique_id=1475205356]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jjgbg")
+
+[node name="Label" type="Label" parent="." unique_id=736853673]
+layout_mode = 0
+offset_left = 198.0
+offset_top = 47.0
+offset_right = 960.0
+offset_bottom = 135.0
+theme_override_font_sizes/font_size = 64
+text = "11 Cranks Until Midnight"
+
+[node name="Button" type="Button" parent="." unique_id=1818549756]
+layout_mode = 0
+offset_left = 478.0
+offset_top = 208.0
+offset_right = 642.0
+offset_bottom = 275.0
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 32
+text = "START"
+
+[node name="Button2" type="Button" parent="." unique_id=93246064]
+layout_mode = 0
+offset_left = 475.0
+offset_top = 295.0
+offset_right = 648.0
+offset_bottom = 362.0
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 32
+text = "CONTINUE"
+
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]
+[connection signal="button_down" from="Button2" to="." method="_on_button_2_button_down"]

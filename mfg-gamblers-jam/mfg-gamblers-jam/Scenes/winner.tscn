@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://ba023a13yci0t"]
+
+[ext_resource type="Script" uid="uid://ifrk61qr2gt7" path="res://Scripts/winner.gd" id="1_3ff1d"]
+[ext_resource type="AudioStream" uid="uid://c3vdvl7y462er" path="res://Art/432874__xtrgamr__lfs_yaycheer.wav" id="2_47byl"]
+
+[node name="winner" type="Control" unique_id=1839945576]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_3ff1d")
+
+[node name="Label" type="Label" parent="." unique_id=1293191526]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 51.0
+offset_right = 743.0
+offset_bottom = 139.0
+theme_override_colors/font_color = Color(1, 0.85490197, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 64
+text = "YOU WON!"
+
+[node name="Button" type="Button" parent="." unique_id=904891582]
+layout_mode = 0
+offset_left = 510.0
+offset_top = 170.0
+offset_right = 651.0
+offset_bottom = 245.0
+theme_override_font_sizes/font_size = 48
+text = "Menu"
+
+[node name="win" type="AudioStreamPlayer2D" parent="." unique_id=2034948286]
+stream = ExtResource("2_47byl")
+
+[connection signal="button_down" from="Button" to="." method="_on_button_button_down"]
